@@ -1,0 +1,42 @@
+{
+  "realm": "klinika-demo",
+  "display_name": "Klinika Demo",
+  "languages": ["en", "sq"],
+  "password_policy": { "length": 12, "not_username": true, "history": 5 },
+  "brute_force": { "failures": 5, "wait_seconds": 60, "max_wait_seconds": 900 },
+  "events": { "retention_days": 180 },
+  "sessions": { "idle_minutes": 30, "max_hours": 10 },
+  "mfa": { "mode": "everyone" },
+  "roles": [
+    { "name": "mjek", "description": "Sees the patient files and the invoices" },
+    { "name": "recepsion", "description": "Sees the invoices, not the patient files" },
+    { "name": "administrator", "description": "Manages accounts, sees no patient data" }
+  ],
+  "groups": [
+    { "name": "Mjekët", "roles": ["mjek"] },
+    { "name": "Recepsioni", "roles": ["recepsion"] },
+    { "name": "Administratorët", "roles": ["administrator"] }
+  ],
+  "applications": [
+    {
+      "id": "kartelat",
+      "name": "Kartelat",
+      "type": "public",
+      "home_url": "http://127.0.0.1:8181/",
+      "redirect_uris": ["http://127.0.0.1:8181/callback"],
+      "sign_out_uris": ["http://127.0.0.1:8181/signed-out"],
+      "send_roles": true,
+      "send_mfa": true
+    },
+    {
+      "id": "faturimi",
+      "name": "Faturimi",
+      "type": "public",
+      "home_url": "http://127.0.0.1:8182/",
+      "redirect_uris": ["http://127.0.0.1:8182/callback"],
+      "sign_out_uris": ["http://127.0.0.1:8182/signed-out"],
+      "send_roles": true,
+      "send_mfa": true
+    }
+  ]
+}

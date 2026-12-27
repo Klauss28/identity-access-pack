@@ -1,0 +1,22 @@
+[project]
+name = "identity-access-pack"
+version = "0.1.0"
+description = "Keycloak sign-in demo with SSO and MFA, access report, Keycloak setup and an inventory workbook"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 118
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S603", "S607", "S310"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
